@@ -1,0 +1,25 @@
+/* một cột đọc; nền giấy, điểm nhấn xanh "contribution" */
+:root{--bg:#f6f8f5;--card:#fff;--fg:#17201a;--mut:#5b675e;--line:#dce3dc;--acc:#17703a;--code:#eaf0ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#161e18;--fg:#e4ece5;--mut:#98a69b;--line:#29352c;--acc:#5fd487;--code:#1c261f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1511;--card:#161e18;--fg:#e4ece5;--mut:#98a69b;--line:#29352c;--acc:#5fd487;--code:#1c261f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 "Be Vietnam Pro",system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px}
+a{color:var(--acc)}
+.logo{font:700 20px "JetBrains Mono",monospace;text-decoration:none;color:var(--fg)}
+.logo b{color:var(--acc)}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.25;text-wrap:balance;margin:8px 0 12px}
+h2{font-size:22px;line-height:1.35;margin:36px 0 8px}
+.meta{color:var(--mut);font-size:14px}
+figure{margin:24px 0}img{display:block;max-width:100%;height:auto;border-radius:10px}
+figcaption{color:var(--mut);font-size:13.5px;margin-top:8px}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre code{padding:0;font-size:inherit}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.post{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--fg)}
+.post img{border-radius:0;width:100%}.post div{padding:16px 18px}.post h2{margin:4px 0}.post p{margin:6px 0 0;color:var(--mut)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:13.5px}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo img{border-radius:6px}
