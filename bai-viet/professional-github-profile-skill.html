@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Biến trang GitHub cá nhân thành bộ thẻ SVG động từ những ô vuông</title><meta name="description" content="Professional GitHub Profile Skill là bộ hướng dẫn để trợ lý AI viết code dựng README hồ sơ: chân dung, thống kê và lịch đóng góp đều ghép từ ô vuông bo góc.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css"><link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="apple-touch-icon" href="../assets/icon-180.png"></head><body><div class="w">
+<header><a class="logo" href="../index.html"><img src="../assets/icon.svg" alt="" width="28" height="28">Repo Hay</a><span class="meta">Tin tức &amp; hướng dẫn về repo GitHub</span></header>
+<article>
+<p class="meta">Hướng dẫn · 22/12/2026 · Giấy phép MIT</p>
+<h1>Biến trang GitHub cá nhân thành bộ thẻ SVG động từ những ô vuông</h1>
+<p>Professional GitHub Profile Skill là bộ hướng dẫn để trợ lý AI viết code dựng README hồ sơ: chân dung, thống kê và lịch đóng góp đều ghép từ ô vuông bo góc.</p>
+<figure><img src="../assets/banner.svg" alt="Banner của Professional GitHub Profile Skill"><figcaption>Banner của repo. Nguồn: mostafaibrahem847-sudo (MIT).</figcaption></figure>
+<p>Nhiều trang hồ sơ GitHub trông giống nhau vì cùng dùng một vài huy hiệu và widget thống kê. Repo này đi hướng khác: mọi hình đều là file SVG nằm trong kho của bạn, chung một bảng màu và một phông chữ.</p>
+
+<h2>Điều cần biết trước: đây là skill, chưa phải code chạy sẵn</h2>
+<p>Repo gồm <code>SKILL.md</code>, thư mục <code>references/</code>, <code>prompts/</code> và ảnh mẫu. Trong đó <strong>không có</strong> các file <code>render.mjs</code> hay <code>fetch.mjs</code>. Trợ lý lập trình (Claude Code, Codex, Cursor, opencode…) sẽ đọc tài liệu rồi viết các file đó cho bạn. Vì vậy, clone về rồi chạy <code>npm run build</code> ngay sẽ không được.</p>
+
+<h2>Kết quả trông thế nào</h2>
+<figure><img src="../assets/demo.gif" alt="Ảnh động các thẻ: chân dung ô vuông, thống kê, ngôn ngữ và footer"><figcaption>Demo do tác giả ghi lại từ các thẻ thật (giao diện tối).</figcaption></figure>
+<p>Theo tài liệu, một bộ đầy đủ theo cấu hình mẫu có 17 thẻ, mỗi thẻ có bản sáng và tối (34 file SVG):</p>
+<div class="scroll"><table><tr><th>Thẻ</th><th>Nội dung</th></tr>
+<tr><td>Header</td><td>Chân dung 40×50 ô vuông và tên bằng phông pixel</td></tr>
+<tr><td>About</td><td>Tiểu sử trình bày như <code>git log --graph</code></td></tr>
+<tr><td>Stack</td><td>Logo công cụ bạn dùng</td></tr>
+<tr><td>Stats, Languages</td><td>Tháp khối thống kê và lưới tỉ lệ ngôn ngữ</td></tr>
+<tr><td>Streak</td><td>Lịch đóng góp một năm và chuỗi ngày</td></tr>
+<tr><td>Projects, Links, Footer</td><td>Thẻ dự án, nút liên kết và dòng <code>git push</code></td></tr></table></div>
+<figure><img src="../assets/about-dark.svg" alt="Thẻ About dạng git log"><figcaption>Thẻ About trong bản mẫu của tác giả.</figcaption></figure>
+<figure><img src="../assets/streak-dark.svg" alt="Lịch đóng góp và chuỗi ngày"><figcaption>Thẻ Streak: 156 đóng góp, chuỗi dài nhất 4 ngày (số liệu trong ảnh mẫu).</figcaption></figure>
+
+<h2>Cách hoạt động</h2>
+<figure><img src="../assets/architecture.svg" alt="Sơ đồ: config, ảnh và token đi qua fetch và render ra SVG, README, preview"><figcaption>Sơ đồ pipeline của repo. Trên điện thoại, hãy phóng to để đọc chữ.</figcaption></figure>
+<p>Bạn sửa nội dung trong <code>profile/config.json</code>. Script lấy số liệu qua GitHub GraphQL, vẽ thẻ, rồi ghi ra <code>README.md</code> và trang xem thử. Một GitHub Action chạy mỗi ngày và chỉ commit khi có thay đổi.</p>
+
+<h2>Hướng dẫn cài đặt</h2>
+<p><strong>Cần có:</strong> Node 20 trở lên, một kho trùng tên tài khoản (<code>&lt;username&gt;/&lt;username&gt;</code>), một trợ lý lập trình hỗ trợ skill. Ảnh chân dung và <code>GITHUB_TOKEN</code> chỉ đọc là tuỳ chọn.</p>
+<p><strong>1.</strong> Clone skill (ví dụ cho Claude Code):</p>
+<pre><code>git clone https://github.com/mostafaibrahem847-sudo/Professional-Github-profile-skill.git \
+  ~/.claude/skills/professional-github-profile-skill</code></pre>
+<p><strong>2.</strong> Mở kho hồ sơ của bạn và yêu cầu trợ lý:</p>
+<pre><code>Build my GitHub profile README with the
+professional-github-profile-skill skill.</code></pre>
+<p><strong>3.</strong> Sau khi trợ lý tạo xong dự án, dựng và xem thử:</p>
+<pre><code>npm install
+npm run build
+npm run preview   # http://localhost:4173</code></pre>
+<p><strong>4.</strong> Kiểm tra cả giao diện sáng và tối, sửa email và liên kết, rồi mới cho phép push.</p>
+
+<h2>Lưu ý khi dùng</h2>
+<ul>
+<li>Không có token thì thẻ số liệu dùng <strong>dữ liệu mẫu</strong>, có nhãn <code>Sample data</code>. Đừng đăng khi nhãn này còn đó.</li>
+<li>SVG trong README không bấm được bên trong, nên mỗi liên kết là một thẻ riêng.</li>
+<li>Thẻ sáng/tối đổi theo cài đặt của hệ điều hành hoặc trình duyệt người xem, không theo nút giao diện của GitHub.</li>
+<li>Nếu đẩy bằng fine-grained token, cần thêm quyền Workflows để đưa file GitHub Action lên.</li>
+<li>Repo còn rất mới: 3 commit (15–16/12/2026), 6 sao vào khoảng ngày 19/12.</li>
+</ul>
+
+<h2>Có đáng thử không?</h2>
+<p>Đáng, nếu bạn muốn một hồ sơ có phong cách riêng và đã quen làm việc với trợ lý AI. Nếu chỉ cần vài huy hiệu trong năm phút, cách này hơi nhiều việc. Điểm hay để học là bộ tài liệu ghi rõ ràng buộc của SVG trên GitHub và các lỗi tác giả đã gặp.</p>
+<p class="meta">Bài viết dựa trên việc đọc mã nguồn và tài liệu của repo, chưa chạy thử quy trình dựng thẻ.</p>
+<p><a href="https://github.com/mostafaibrahem847-sudo/Professional-Github-profile-skill">Xem repo trên GitHub →</a></p>
+</article>
+<footer>Repo Hay · Ảnh trong bài thuộc repo được giới thiệu, dùng theo giấy phép của repo đó.</footer>
+</div></body></html>
